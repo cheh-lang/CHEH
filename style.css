@@ -1,0 +1,400 @@
+/* Reset & base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top left, #000000, #121212); /* deep black gradient */
+    color: #ffcc00; /* bright yellow */
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+/* Smooth transitions */
+body, button, a, li {
+    transition: all 0.3s ease-in-out;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background: rgba(30, 30, 30, 0.95);
+    padding: 20px 0;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 15px rgba(255, 204, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #333300;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo h2 {
+    color: #ffcc00;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #ffcc00aa;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links li a {
+    color: #ffcc00cc;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    position: relative;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: #ffcc00;
+    transition: 0.4s ease;
+    border-radius: 2px;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.nav-links li a:hover,
+.nav-links li a:focus {
+    background-color: #ffcc00;
+    color: #121212;
+    box-shadow: 0 0 12px #ffcc00bb;
+}
+
+/* Hamburger Menu (visible on mobile) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: #ffcc00;
+    margin: 4px 0;
+    border-radius: 2px;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #121212 0%, #222200 100%);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #ffcc0077;
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+    font-weight: 800;
+    color: #ffcc00;
+    text-shadow: 0 0 12px #ffcc00cc;
+}
+
+.highlight {
+    color: #ffcc00;
+    text-shadow: 0 0 12px #ffcc00dd;
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    font-weight: 500;
+    color: #e6d899cc;
+    text-shadow: 0 0 5px #b39900cc;
+}
+
+.btn {
+    background: linear-gradient(45deg, #ffcc00, #b38f00);
+    color: #121212;
+    padding: 12px 30px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ffcc00bb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover,
+.btn:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px #ffeb3b;
+    color: #121212;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffcc00;
+    text-shadow: 0 0 15px #b38f00;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #ffcc00;
+    margin-top: 40px;
+}
+
+/* About Section */
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1 1 400px;
+    font-size: 1.1rem;
+    color: #ffeb99;
+    background: rgba(51, 51, 0, 0.15);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 20px #ffcc0044;
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+}
+
+.about-image {
+    flex: 1 1 300px;
+    max-width: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #b38f0077;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    transition: transform 0.4s ease;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1) contrast(1.2);
+}
+
+/* Work Experience Section */
+.work-experience ul.work-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.work-list li {
+    background: #1a1a00;
+    margin-bottom: 20px;
+    padding: 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ffcc0044;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    color: #ffeb99;
+}
+
+.work-list li:hover {
+    background: #3a3a00;
+    transform: scale(1.02);
+    box-shadow: 0 0 30px #ffcc00;
+}
+
+.work-list h3 {
+    color: #ffcc00;
+    margin-bottom: 8px;
+}
+
+.work-duration {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #e6d899cc;
+}
+
+/* Skills Section */
+.skills-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.skills-list li {
+    background: #262600;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 0 12px #ffcc00cc;
+    color: #fff374;
+    transition: all 0.3s ease;
+}
+
+.skills-list li:hover {
+    background-color: #ffcc00;
+    color: #121212;
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ffeb3b;
+}
+
+/* Education Section */
+.education-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.education-list li {
+    background: #1a1a00;
+    margin-bottom: 20px;
+    padding: 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ffcc0044;
+    transition: background-color 0.3s ease;
+    color: #ffeb99;
+}
+
+.education-list li:hover {
+    background: #3a3a00;
+    box-shadow: 0 0 30px #ffcc00;
+}
+
+.education-list h3 {
+    color: #ffcc00;
+    margin-bottom: 6px;
+}
+
+/* Accomplishments Section */
+.accomplishments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.accomplishment-card {
+    background: #1a1a00;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #ffcc00cc;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #ffeb99;
+}
+
+.accomplishment-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #ffeb3b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* Cool animated particle background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+        radial-gradient(circle, rgba(255, 204, 0, 0.2) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 204, 0, 0.15) 1px, transparent 1.5px);
+    background-position: 0 0, 25px 25px;
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+    animation: moveBackground 60s linear infinite;
+    filter: blur(2px);
+}
+
+/* Floating glowing orbs */
+body::after {
+    content: "";
+    position: fixed;
+    top: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at center, #ffcc0055, transparent 70%);
+    border-radius: 50%;
+    animation: floatOrb 30s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px #ffcc00cc);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes moveBackground {
+    from {
+        background-position: 0 0, 25px 25px;
+    }
+    to {
+        background-position: 50px 50px, 75px 75px;
+    }
+}
+
+@keyframes floatOrb {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(100px, 50px);
+    }
+}
